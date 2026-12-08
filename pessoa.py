@@ -1,13 +1,15 @@
+import random
 from pokemon import *
 
+NOMES = ["João", "Maria", "José", "Ana", "Jorge", "Bárbara", "Carlos"]
 
 class Pessoa:
-
+    
     def __init__(self, nome=None, pokemons = []):
         if nome:
             self.nome = nome
         else:
-            self.nome = "Anônimo"
+            self.nome = random.choice(NOMES)
 
         self.pokemons = pokemons
 
@@ -34,7 +36,5 @@ class Inimigo(Pessoa):
 
 
 
-eu = Player("Patricia")
-pokemon_selvagem = PokemonFogo("charmander")
-eu.mostrar_pokemons()
-eu.capturar(pokemon_selvagem)
+eu = Player()
+print(eu)
