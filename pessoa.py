@@ -12,6 +12,8 @@ POKEMONS = [
     PokemonAgua("Squirtle"),
     PokemonAgua("Magicarp")
 ]
+
+
 class Pessoa:
     
     def __init__(self, nome=None, pokemons = []):
@@ -52,6 +54,3 @@ class Inimigo(Pessoa):
         super().__init__(nome=nome, pokemons=pokemons) 
 
 
-meu_inimigo = Inimigo()
-print(meu_inimigo)
-meu_inimigo.mostrar_pokemons()
