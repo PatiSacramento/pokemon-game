@@ -32,5 +32,8 @@ def escolher_pokemon_inicial(player):
 
 player = Player("Pati")
 
-escolher_pokemon_inicial(player)
-player.mostrar_pokemons()
+player.capturar(PokemonFogo("Charmander", level = 1))
+
+inimigo1 = Inimigo(nome = "Gary", pokemons = [PokemonAgua("Squirtle", level = 1)])
+
+player.batalhar(inimigo1)
