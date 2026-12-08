@@ -39,6 +39,32 @@ class Pessoa:
 
 
     def escolher_pokemon(self):
+        if self.pokemons:
+            pokemon_escolhido = random.choice(self.pokemons)
+            print("{} escolheu {}".format(self, pokemon_escolhido))
+            return pokemon_escolhido
+        else:
+            print("Erro! Esse jogador não possui nenhum pokemon para ser escolhido")
+
+            
+
+    def batalhar(self, pessoa):
+        print("{} iniciou uma batalha com {}".format(self, pessoa))
+
+        pessoa.mostrar_pokemons()
+        pessoa.escolher_pokemon()
+        
+        self.escolher_pokemon()
+
+
+class Player(Pessoa):
+    tipo = "player"
+
+    def capturar(self, pokemon):
+        self.pokemons.append(pokemon)
+        print("{} capturou {}".format(self, pokemon))
+
+    def escolher_pokemon(self):
         self.mostrar_pokemons()
 
         if self.pokemons:
@@ -56,25 +82,6 @@ class Pessoa:
        
 
 
-
-    def batalhar(self, pessoa):
-        print("{} iniciou uma batalha com {}".format(self, pessoa))
-
-        pessoa.mostrar_pokemons()
-        pessoa.escolher_pokemon()
-        
-        self.escolher_pokemon()
-
-
-
-class Player(Pessoa):
-    tipo = "player"
-
-    def capturar(self, pokemon):
-        self.pokemons.append(pokemon)
-        print("{} capturou {}".format(self, pokemon))
-
-
 class Inimigo(Pessoa):
     tipo = "inimigo"
 
@@ -87,12 +94,6 @@ class Inimigo(Pessoa):
         super().__init__(nome=nome, pokemons=pokemons) 
 
 
-    def escolher_pokemon(self):
-        if self.pokemons:
-            pokemon_escolhido = random.choice(self.pokemons)
-            print("{} escolheu {}".format(self, pokemon_escolhido))
-            return pokemon_escolhido
-        else:
-            print("Erro! Esse jogador não possui nenhum pokemon para ser escolhido")
+
 
 
