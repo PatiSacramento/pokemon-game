@@ -31,6 +31,7 @@ def escolher_pokemon_inicial(player):
 
 
 player = Player("Pati")
+player.mostrar_dinheiro()
 
 player.capturar(PokemonFogo("Charmander", level = 1))
 
