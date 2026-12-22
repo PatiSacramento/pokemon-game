@@ -106,7 +106,25 @@ class Player(Pessoa):
                     print("Escolha inválida")
         else:
             print("Erro! Esse jogador não possui nenhum pokemon para ser escolhido")
-       
+
+
+    def explorar(self):
+        if random.random() <= 0.3:
+            pokemon = random.choice(POKEMONS)
+            print("Um pokemon selvagem apareceu: {}".format(pokemon))
+
+            escolha = input("Deseja capturá-lo?: (s/n) ")
+            if escolha == "s":
+                if random.random() >= 0.5:
+                    self.capturar(pokemon)
+                else: 
+                    print("{} fugiu".format(pokemon))
+            else:
+                print("Ok!")
+            
+        else:
+            print("Essa exploração não deu em nada")
+
 
 
 class Inimigo(Pessoa):
